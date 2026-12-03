@@ -968,6 +968,7 @@
       top: calc(100% + 6px);
       right: 0;
       width: 260px;
+      text-align: left;
       background: var(--theme-sheet-bg, var(--theme-card-bg));
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -988,6 +989,7 @@
       padding: 6px 8px 4px;
       border-bottom: 1px solid var(--theme-border-subtle);
       margin-bottom: 4px;
+      text-align: left;
     }
 
     .outpost-menu .outpost-list {
@@ -997,16 +999,19 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      text-align: left;
     }
 
     .outpost-menu .outpost-item {
       display: flex;
       align-items: center;
+      justify-content: flex-start;
       gap: 10px;
       padding: 6px 8px;
       border-radius: 4px;
       text-decoration: none;
       color: var(--theme-text);
+      text-align: left;
       border-left: 2px solid transparent;
       transition: background-color 0.12s ease, border-color 0.12s ease;
     }
@@ -1026,11 +1031,14 @@
       font-size: 16px;
       line-height: 1;
       flex-shrink: 0;
+      text-align: center;
     }
 
     .outpost-menu .outpost-item-text {
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
       line-height: 1.25;
     }
 
@@ -1038,6 +1046,7 @@
       font-size: 12.5px;
       font-weight: 600;
       color: var(--theme-text);
+      text-align: left;
     }
 
     .outpost-menu .outpost-item.active .outpost-item-title {
@@ -1047,4 +1056,5 @@
     .outpost-menu .outpost-item-desc {
       font-size: 10.5px;
       color: var(--theme-text-faint);
+      text-align: left;
     }
