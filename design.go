@@ -10,6 +10,7 @@ package design
 
 import (
 	_ "embed"
+	"fmt"
 	"html/template"
 	"strings"
 )
@@ -19,6 +20,114 @@ var outpostCSS string
 
 //go:embed maze.js
 var mazeJS string
+
+// Outpost represents an individual station in the lmorchard.com network.
+type Outpost struct {
+	Slug        string
+	Title       string
+	Description string
+	URL         string
+	Icon        string
+	HueVar      string
+}
+
+// AllOutposts returns the canonical list of sites across the outpost network.
+func AllOutposts() []Outpost {
+	return []Outpost{
+		{
+			Slug:        "apex",
+			Title:       "lmorchard.com",
+			Description: "Apex & Vitality",
+			URL:         "https://lmorchard.com/",
+			Icon:        "🧾",
+			HueVar:      "var(--hue-purple)",
+		},
+		{
+			Slug:        "blog",
+			Title:       "Blog",
+			Description: "Essays & Weeknotes",
+			URL:         "https://blog.lmorchard.com/",
+			Icon:        "📝",
+			HueVar:      "var(--hue-orange)",
+		},
+		{
+			Slug:        "links",
+			Title:       "Links",
+			Description: "Bookmarks & Archive",
+			URL:         "https://links.lmorchard.com/",
+			Icon:        "🗃️",
+			HueVar:      "var(--hue-cyan)",
+		},
+		{
+			Slug:        "tools",
+			Title:       "Tools",
+			Description: "Utilities & Toys",
+			URL:         "https://tools.lmorchard.com/",
+			Icon:        "🧰",
+			HueVar:      "var(--hue-crimson)",
+		},
+		{
+			Slug:        "wishlist",
+			Title:       "Wishlist",
+			Description: "Parts & Books",
+			URL:         "https://wishlist.lmorchard.com/",
+			Icon:        "🎁",
+			HueVar:      "var(--hue-yellow)",
+		},
+		{
+			Slug:        "mixtapes",
+			Title:       "Mixtapes",
+			Description: "Playlists & Tapes",
+			URL:         "https://mixtapes.lmorchard.com/",
+			Icon:        "📼",
+			HueVar:      "var(--hue-rose)",
+		},
+		{
+			Slug:        "old-toots",
+			Title:       "Old Toots",
+			Description: "Fediverse Archive",
+			URL:         "https://old-toots.lmorchard.com/",
+			Icon:        "🦴",
+			HueVar:      "var(--hue-purple)",
+		},
+	}
+}
+
+// OutpostNav returns the HTML for the shared outpost dropdown navigation menu.
+// currentSlug marks the current site with the 'active' class (e.g. "blog", "links", "apex").
+func OutpostNav(currentSlug string) template.HTML {
+	var b strings.Builder
+	b.WriteString(`<details class="outpost-menu" data-pagefind-ignore>
+  <summary class="outpost-menu-button" title="L.M. Orchard Outpost Network">
+    <span class="outpost-badge">🌐</span>
+    <span class="outpost-label">Outposts</span>
+    <span class="outpost-arrow" aria-hidden="true">▾</span>
+  </summary>
+  <div class="outpost-dropdown">
+    <div class="outpost-dropdown-header">L.M. Orchard Network</div>
+    <ul class="outpost-list">
+`)
+	for _, o := range AllOutposts() {
+		activeClass := ""
+		if o.Slug == currentSlug {
+			activeClass = " active"
+		}
+		b.WriteString(fmt.Sprintf(`      <li>
+        <a href="%s" class="outpost-item%s" style="--site-hue: %s">
+          <span class="outpost-item-icon">%s</span>
+          <span class="outpost-item-text">
+            <span class="outpost-item-title">%s</span>
+            <span class="outpost-item-desc">%s</span>
+          </span>
+        </a>
+      </li>
+`, template.HTMLEscapeString(o.URL), activeClass, o.HueVar, o.Icon, template.HTMLEscapeString(o.Title), template.HTMLEscapeString(o.Description)))
+	}
+	b.WriteString(`    </ul>
+  </div>
+</details>`)
+	return template.HTML(b.String())
+}
 
 // CSS returns the shared outpost stylesheet as trusted template.CSS for inlining
 // into a <style> block. The trailing newline is trimmed so template indentation
