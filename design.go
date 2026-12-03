@@ -137,6 +137,33 @@ func FaviconHTML() template.HTML {
 <link rel="apple-touch-icon" href="https://www.gravatar.com/avatar/b45c48fc9e05922e2f368a9d7d7d8de1?s=180" />`)
 }
 
+// SiteBranding returns the HTML lockup for the site header with the avatar, signature glyph, title, and network label.
+func SiteBranding(currentSlug, title, homeHref string) template.HTML {
+	if homeHref == "" {
+		homeHref = "/"
+	}
+	var glyph string
+	for _, o := range AllOutposts() {
+		if o.Slug == currentSlug {
+			glyph = o.Icon
+			break
+		}
+	}
+	glyphSpan := ""
+	if glyph != "" {
+		glyphSpan = fmt.Sprintf(`<span class="site-glyph">%s</span> `, glyph)
+	}
+	return template.HTML(fmt.Sprintf(`<div class="site-branding">
+  <a href="https://lmorchard.com/" class="site-avatar-link" title="Les Orchard (lmorchard.com)">
+    <img class="site-avatar" src="https://www.gravatar.com/avatar/b45c48fc9e05922e2f368a9d7d7d8de1?s=80" alt="Les Orchard" width="38" height="38" />
+  </a>
+  <div class="site-title-group">
+    <a class="site-title" href="%s">%s%s</a>
+    <span class="site-network-label"><a href="https://lmorchard.com/">Les Orchard</a> · Outpost Network</span>
+  </div>
+</div>`, template.HTMLEscapeString(homeHref), glyphSpan, template.HTMLEscapeString(title)))
+}
+
 // CSS returns the shared outpost stylesheet as trusted template.CSS for inlining
 // into a <style> block. The trailing newline is trimmed so template indentation
 // controls the final closing tag placement.
