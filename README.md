@@ -82,3 +82,7 @@ In your HTML template:
 ## Static / Non-Go Usage
 
 The compiled `outpost.css` and `maze.js` files are published at the repository root and can be bundled or copied directly into static build pipelines (`fossilizer`, custom scripts).
+
+## Fleet Operations & Architecture
+
+For the complete map of the 7 outpost stations, infrastructure integration with `lmorchard-homelab`, edge deployment key isolation rules, and multi-site rollout playbooks, see [FLEET_OPERATIONS.md](./FLEET_OPERATIONS.md).
