@@ -129,6 +129,14 @@ func OutpostNav(currentSlug string) template.HTML {
 	return template.HTML(b.String())
 }
 
+// FaviconHTML returns the canonical link tags for the avatar favicon across all outposts.
+func FaviconHTML() template.HTML {
+	return template.HTML(`<link rel="shortcut icon" href="https://www.gravatar.com/avatar/b45c48fc9e05922e2f368a9d7d7d8de1?s=16" />
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.gravatar.com/avatar/b45c48fc9e05922e2f368a9d7d7d8de1?s=32" />
+<link rel="icon" type="image/png" sizes="192x192" href="https://www.gravatar.com/avatar/b45c48fc9e05922e2f368a9d7d7d8de1?s=192" />
+<link rel="apple-touch-icon" href="https://www.gravatar.com/avatar/b45c48fc9e05922e2f368a9d7d7d8de1?s=180" />`)
+}
+
 // CSS returns the shared outpost stylesheet as trusted template.CSS for inlining
 // into a <style> block. The trailing newline is trimmed so template indentation
 // controls the final closing tag placement.
