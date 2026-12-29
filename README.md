@@ -83,6 +83,27 @@ In your HTML template:
 
 The compiled `outpost.css` and `maze.js` files are published at the repository root and can be bundled or copied directly into static build pipelines (`fossilizer`, custom scripts).
 
+### Shared HTML fragments (nav, branding, favicon)
+
+For sites that are not Go SSGs, the network navigation, mini-masthead branding,
+and favicon tags are published as static HTML fragments under `fragments/<slug>/`:
+
+- `nav.html` — the Outposts dropdown, with the current site marked `active`
+- `branding.html` — the mini-masthead lockup (avatar, glyph, title, network label)
+- `favicon.html` — the canonical favicon link tags
+
+These are generated from the single `AllOutposts()` source of truth. To
+regenerate every fragment after changing the network list:
+
+```bash
+go generate ./...   # or: go run ./cmd/fragments
+```
+
+A non-Go site vendors the fragments it needs by copying
+`fragments/<its-slug>/*.html` into its build pipeline. Because the fragments
+are committed, a consumer never needs Go installed to pick up network changes —
+it just re-vendors the updated fragment files.
+
 ## Fleet Operations & Architecture
 
 For the complete map of the 7 outpost stations, infrastructure integration with `lmorchard-homelab`, edge deployment key isolation rules, and multi-site rollout playbooks, see [FLEET_OPERATIONS.md](./FLEET_OPERATIONS.md).

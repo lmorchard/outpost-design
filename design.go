@@ -90,6 +90,14 @@ func AllOutposts() []Outpost {
 			Icon:        "🦴",
 			HueVar:      "var(--hue-purple)",
 		},
+		{
+			Slug:        "sketches",
+			Title:       "Sketches",
+			Description: "Generative Art Gallery",
+			URL:         "https://sketches.lmorchard.com/",
+			Icon:        "🎨",
+			HueVar:      "var(--hue-lime)",
+		},
 	}
 }
 
@@ -185,4 +193,24 @@ func RawCSS() string {
 // RawMazeJS returns the raw unescaped JavaScript string for non-html/template consumers.
 func RawMazeJS() string {
 	return mazeJS
+}
+
+//go:generate go run ./cmd/fragments
+
+// OutpostNavHTML returns the outpost dropdown navigation as a plain string,
+// marking the current site active. Same markup as OutpostNav but without the
+// template.HTML wrapper, for non-Go consumers that render fragments to disk.
+func OutpostNavHTML(currentSlug string) string {
+	return string(OutpostNav(currentSlug))
+}
+
+// SiteBrandingHTML returns the mini-masthead lockup as a plain string for
+// non-Go consumers. Same markup as SiteBranding.
+func SiteBrandingHTML(currentSlug, title, homeHref string) string {
+	return string(SiteBranding(currentSlug, title, homeHref))
+}
+
+// FaviconHTMLStr returns the canonical favicon link tags as a plain string.
+func FaviconHTMLStr() string {
+	return string(FaviconHTML())
 }

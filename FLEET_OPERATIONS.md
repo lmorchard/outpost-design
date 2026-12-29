@@ -17,6 +17,7 @@ Each outpost is an autonomous project with its own engine and repository, connec
 | `wishlist` | **`wishlist.lmorchard.com`** | `🎁` | `--hue-yellow` (`#f1fa8c`) | Hardware parts, tools, books, and vintage wants | Go SSG (`lmorchard/linkding-wishlist-ssg`) | Cron hourly on `myriad-docker` | `aerostat02` static root (`/srv/www/wishlist.lmorchard.com`) |
 | `mixtapes` | **`mixtapes.lmorchard.com`** | `📼` | `--hue-rose` (`#ff79c6`) | Curated playlists, audio tapes, mosaic album art | Python BYOM (`lmorchard/byom` / `docker/mixtapes`) | Cron hourly on `myriad-docker` | `aerostat02` static root (`/srv/www/mixtapes.lmorchard.com`) |
 | `old-toots`| **`old-toots.lmorchard.com`**| `🦴` | `--hue-purple` (`#bd93f9`) | Fossilized fediverse archive of past Mastodon posts | Rust (`lmorchard/fossilizer`) | Cron hourly on `myriad-docker` | `aerostat02` static root (`/srv/www/old-toots.lmorchard.com`) |
+| `sketches` | **`sketches.lmorchard.com`** | `🎨` | `--hue-lime` (`#50fa7b`) | Web-tech & generative-art sketch gallery (frozen artifacts) | Node SSG (`lmorchard/sketches`) | Manual via `outpost-publish` from `myriad-docker` | `aerostat02` static root (`/srv/www/sketches.lmorchard.com`) |
 
 ---
 
