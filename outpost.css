@@ -350,6 +350,7 @@
     .emblem-tools { border-color: color-mix(in srgb, var(--hue-crimson) 40%, transparent); background: color-mix(in srgb, var(--hue-crimson) 10%, transparent); }
     .emblem-toots { border-color: color-mix(in srgb, var(--theme-accent) 40%, transparent); background: color-mix(in srgb, var(--theme-accent) 10%, transparent); }
     .emblem-bbs { border-color: color-mix(in srgb, var(--hue-lime) 40%, transparent); background: color-mix(in srgb, var(--hue-lime) 10%, transparent); }
+    .emblem-sketches { border-color: color-mix(in srgb, var(--hue-rose) 40%, transparent); background: color-mix(in srgb, var(--hue-rose) 10%, transparent); }
 
     .outpost-domain {
       font-family: var(--font-mono);
